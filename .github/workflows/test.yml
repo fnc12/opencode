@@ -68,6 +68,9 @@ jobs:
         # Fork: upstream unit tests have known failures on GitHub-hosted
         # windows-latest unrelated to our packages; report them, do not gate.
         # Linux gates (see #85 for the one linux failure that was fixed).
+        # packages/opencode runs bun test with --retry=1 (#863): under runner
+        # load the process stalls ~100 s and whichever test is running then
+        # times out (ws-pool, workspace-adapter, ...); a real failure fails twice.
         continue-on-error: ${{ runner.os == 'Windows' }}
         # The job log is long and the failing test names scroll out of its
         # tail, so each "(fail)" line is also reported as an annotation.
